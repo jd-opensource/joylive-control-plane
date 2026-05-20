@@ -1,0 +1,1044 @@
+definitions:
+  github_com_jd-opensource_joylive-control-plane_api_v1.Response:
+    properties:
+      data: {}
+      error: {}
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.Application:
+    properties:
+      alias:
+        description: Display alias name
+        type: string
+      applicationServices:
+        description: ApplicationServices
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService'
+        type: array
+      createdAt:
+        description: Create timestamp
+        type: string
+      creator:
+        description: Creator
+        type: string
+      description:
+        description: Description
+        type: string
+      enhance:
+        description: Enhance
+        type: string
+      id:
+        description: Unique ID
+        type: string
+      language:
+        description: Language
+        type: string
+      name:
+        description: Display name
+        type: string
+      source:
+        description: Source
+        type: string
+      tenant:
+        description: Tenant
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService:
+    properties:
+      application:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application'
+        description: Application
+      applicationId:
+        description: ApplicationId
+        type: string
+      createdAt:
+        description: Create timestamp
+        type: string
+      description:
+        description: Description of application service
+        type: string
+      id:
+        description: Unique ID
+        type: string
+      role:
+        description: App role such as provider or consumer
+        type: string
+      service:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Service'
+        description: Service
+      serviceId:
+        description: ServiceId
+        type: string
+      status:
+        description: Status of application service
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.AuthGroup:
+    properties:
+      application:
+        description: SourceApplication
+        maxLength: 20
+        type: string
+      params:
+        description: params
+        items:
+          additionalProperties:
+            type: string
+          type: object
+        type: array
+      type:
+        description: Type of Permission policy
+        maxLength: 20
+        type: string
+      version:
+        description: Version
+        type: integer
+    required:
+    - application
+    - type
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.CircuitBreakForm:
+    properties:
+      allowedCallsInHalfOpenState:
+        description: AllowedCallsInHalfOpenState
+        type: integer
+      codePolicy:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy'
+        description: CodePolicy
+      degradeConfig:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.DegradeConfig'
+        description: DegradeConfig
+      errorCodes:
+        description: ErrorCodes
+        items:
+          type: string
+        type: array
+      errorMessages:
+        description: ErrorMessages
+        items:
+          type: string
+        type: array
+      exceptions:
+        description: Exceptions
+        items:
+          type: string
+        type: array
+      failureRateThreshold:
+        description: FailureRateThreshold
+        type: integer
+      forceOpen:
+        description: ForceOpen
+        type: integer
+      level:
+        description: Level
+        type: string
+      messagePolicy:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy'
+        description: MessagePolicy
+      minCallsThreshold:
+        description: MinCallsThreshold
+        type: integer
+      name:
+        description: Display name of policy
+        type: string
+      outlierMaxPercent:
+        description: OutlierMaxPercent
+        type: integer
+      realizeType:
+        description: RealizeType
+        type: string
+      recoveryDuration:
+        description: RecoveryDuration 渐进恢复时长
+        type: integer
+      recoveryEnabled:
+        description: RecoveryEnabled 渐进恢复开关 0关，1开
+        type: integer
+      recoveryPhase:
+        description: RecoveryPhase 渐进恢复步数
+        type: integer
+      slidingWindowSize:
+        description: SlidingWindowSize
+        type: integer
+      slidingWindowType:
+        description: SlidingWindowType
+        type: string
+      slowCallDurationThreshold:
+        description: SlowCallDurationThreshold
+        type: integer
+      slowCallRateThreshold:
+        description: SlowCallRateThreshold
+        type: integer
+      version:
+        description: Version
+        type: integer
+      waitDurationInOpenState:
+        description: WaitDurationInOpenState
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.DegradeConfig:
+    properties:
+      attributes:
+        additionalProperties:
+          type: string
+        type: object
+      responseBody:
+        type: string
+      responseCode:
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy:
+    properties:
+      expression:
+        type: string
+      parser:
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.Extra:
+    properties:
+      authorized:
+        description: 授权开启状态 0-未开启授权 1-开启授权
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.FaultForm:
+    properties:
+      conditions:
+        description: Conditions
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition'
+        type: array
+      delayTimeMs:
+        description: DelayTimeMs
+        type: integer
+      errorCode:
+        description: ErrorCode
+        type: integer
+      errorMsg:
+        description: ErrorMsg
+        type: string
+      name:
+        description: Display name of limit rule
+        type: string
+      percent:
+        description: Percent
+        type: integer
+      relationType:
+        description: RelationType
+        type: string
+      scope:
+        description: Scope of fault injection policy, inbound or outbound
+        type: string
+      type:
+        description: Type of fault injection policy
+        type: string
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.InvocationForm:
+    properties:
+      retryPolicy:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RetryPolicy'
+        description: RetryPolicy
+      type:
+        description: Type of policy
+        maxLength: 20
+        type: string
+      version:
+        description: Version
+        type: integer
+    required:
+    - type
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm:
+    properties:
+      actionParameters:
+        additionalProperties:
+          type: string
+        description: ActionParameters
+        type: object
+      conditions:
+        description: Conditions
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition'
+        type: array
+      cpuUsage:
+        description: CpuUsage
+        type: integer
+      loadUsage:
+        description: LoadUsage
+        type: integer
+      maxConcurrency:
+        description: MaxConcurrency
+        type: integer
+      maxWaitMs:
+        description: MaxWaitMs
+        type: integer
+      name:
+        description: Display name of limit rule
+        type: string
+      realizeType:
+        description: RealizeType
+        type: string
+      relationType:
+        description: RelationType
+        type: string
+      slidingWindows:
+        description: SlidingWindows
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SlidingWindow'
+        type: array
+      type:
+        description: Type of limit policy
+        type: string
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.LoadBalance:
+    properties:
+      name:
+        description: Display name of lb
+        type: string
+      policyType:
+        description: PolicyType
+        type: string
+      stickyType:
+        description: StickyType
+        type: string
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.OpType:
+    enum:
+    - EQUAL
+    - NOT_EQUAL
+    - IN
+    - NOT_IN
+    - REGULAR
+    - PREFIX
+    type: string
+    x-enum-varnames:
+    - OpType_EQUAL
+    - OpType_NOT_EQUAL
+    - OpType_IN
+    - OpType_NOT_IN
+    - OpType_REGULAR
+    - OpType_PREFIX
+  github_com_jd-opensource_joylive-control-plane_internal_model.PermissionForm:
+    properties:
+      conditions:
+        description: Conditions
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition'
+        type: array
+      name:
+        description: Display name of policy
+        type: string
+      relationType:
+        description: RelationType
+        type: string
+      type:
+        description: Type of Permission policy
+        type: string
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.RelationType:
+    enum:
+    - AND
+    - OR
+    type: string
+    x-enum-varnames:
+    - RelationType_AND
+    - RelationType_OR
+  github_com_jd-opensource_joylive-control-plane_internal_model.RetryPolicy:
+    properties:
+      codePolicy:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy'
+        description: Code policy
+      errorCodes:
+        description: Error codes
+        items:
+          type: string
+        type: array
+      errorMessages:
+        description: Error messages
+        items:
+          type: string
+        type: array
+      exceptions:
+        description: Exceptions
+        items:
+          type: string
+        type: array
+      interval:
+        description: Retry interval
+        type: integer
+      messagePolicy:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy'
+        description: Message policy
+      methodPrefixes:
+        description: Method prefixes to retry
+        items:
+          type: string
+        type: array
+      methods:
+        description: Methods to retry
+        items:
+          type: string
+        type: array
+      retry:
+        description: Retry count
+        type: integer
+      timeout:
+        description: Total timeout
+        type: integer
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.RouteDetailForm:
+    properties:
+      conditions:
+        description: Conditions
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition'
+        type: array
+      destinations:
+        description: Destinations
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagDestination'
+        type: array
+      order:
+        description: Order
+        type: integer
+      relationType:
+        description: RelationType
+        maxLength: 20
+        type: string
+      routeId:
+        description: RouteId
+        maxLength: 20
+        type: string
+    required:
+    - relationType
+    - routeId
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.RouteForm:
+    properties:
+      name:
+        description: Display name of route
+        type: string
+      spaceCode:
+        description: SpaceCode
+        type: string
+      tagRules:
+        description: RouteDetail
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RouteDetailForm'
+        type: array
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.Service:
+    properties:
+      applicationServices:
+        description: ApplicationServices
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService'
+        type: array
+      createdAt:
+        description: Create timestamp
+        type: string
+      description:
+        description: Details about service
+        type: string
+      extra:
+        description: Other extended information, json format
+        type: string
+      id:
+        description: Unique ID
+        type: string
+      name:
+        description: Display name of service
+        type: string
+      registrationType:
+        description: Registration granularity, such as HTTP, RPC_APP, RPC_INTERFACE,
+          etc.
+        type: string
+      serviceAliases:
+        description: ServiceAliases
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias'
+        type: array
+      serviceGroups:
+        description: ServiceGroups
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup'
+        type: array
+      source:
+        description: Source of service from
+        type: string
+      spaceCode:
+        description: SpaceCode
+        type: string
+      tenant:
+        description: Tenant
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+      version:
+        description: Version
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias:
+    properties:
+      alias:
+        description: Code of service group
+        type: string
+      createdAt:
+        description: Create timestamp
+        type: string
+      deleted:
+        description: Deleted flag
+        type: string
+      description:
+        description: Details about service
+        type: string
+      id:
+        description: Unique ID
+        type: string
+      serviceId:
+        description: Reference to service
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm:
+    properties:
+      application:
+        description: Display name of application
+        maxLength: 255
+        type: string
+      applicationServices:
+        description: ApplicationServices
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService'
+        type: array
+      clusters:
+        additionalProperties:
+          type: string
+        description: 集群与命名空间的映射关系
+        type: object
+      createdAt:
+        description: Create timestamp
+        type: string
+      creator:
+        description: Creator
+        type: string
+      description:
+        description: Details about service
+        type: string
+      enhance:
+        description: Enhance mode, Agent, Sidecar, etc.
+        type: string
+      extra:
+        allOf:
+        - $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Extra'
+        description: 其他信息 json
+      groups:
+        description: 注册中心分组列表
+        items:
+          type: string
+        type: array
+      id:
+        description: Unique ID
+        type: string
+      language:
+        description: language of service
+        type: string
+      name:
+        description: Display name of service
+        maxLength: 255
+        type: string
+      registrationType:
+        description: RegistrationType
+        type: string
+      replica:
+        description: Replica
+        type: integer
+      serviceAliases:
+        description: ServiceAliases
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias'
+        type: array
+      serviceGroup:
+        description: ServiceGroup
+        type: string
+      serviceGroups:
+        description: ServiceGroups
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup'
+        type: array
+      sidecarVersion:
+        description: sidecar服务的边车版本
+        type: string
+      source:
+        description: Source of service from
+        type: string
+      spaceCode:
+        description: SpaceCode
+        maxLength: 255
+        type: string
+      tenant:
+        description: Tenant
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+      version:
+        description: Version
+        type: integer
+    required:
+    - application
+    - name
+    - spaceCode
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup:
+    properties:
+      code:
+        description: Code of service group
+        type: string
+      createdAt:
+        description: Create timestamp
+        type: string
+      deleted:
+        description: Deleted flag
+        type: string
+      description:
+        description: Details about service
+        type: string
+      id:
+        description: Unique ID
+        type: string
+      isolationCode:
+        description: Isolation code of service group
+        type: string
+      labels:
+        description: Details about service
+        type: string
+      name:
+        description: Display name of service
+        type: string
+      serviceId:
+        description: Reference to service
+        type: string
+      updatedAt:
+        description: Update timestamp
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.ServiceResponse:
+    properties:
+      data:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcData'
+      error: {}
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SlidingWindow:
+    properties:
+      threshold:
+        type: integer
+      timeWindowInMs:
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SvcData:
+    properties:
+      aliases:
+        items:
+          type: string
+        type: array
+      authPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.AuthGroup'
+        type: array
+      authorized:
+        type: boolean
+      groups:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcGroup'
+        type: array
+      name:
+        type: string
+      serviceType:
+        type: string
+      version:
+        type: integer
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SvcGroup:
+    properties:
+      defaultGroup:
+        type: boolean
+      name:
+        type: string
+      paths:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPath'
+        type: array
+      servicePolicy:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy'
+      serviceType:
+        type: string
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SvcMethod:
+    properties:
+      name:
+        type: string
+      servicePolicy:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy'
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SvcPath:
+    properties:
+      matchType:
+        type: string
+      methods:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcMethod'
+        type: array
+      path:
+        type: string
+      servicePolicy:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy'
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy:
+    properties:
+      authPolicy:
+        type: string
+      circuitBreakPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.CircuitBreakForm'
+        type: array
+      clusterPolicy:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.InvocationForm'
+      concurrencyLimitPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm'
+        type: array
+      faultInjectionPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.FaultForm'
+        type: array
+      lanePolicies:
+        type: string
+      loadBalancePolicy:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LoadBalance'
+      loadLimitPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm'
+        type: array
+      permissionPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.PermissionForm'
+        type: array
+      rateLimitPolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm'
+        type: array
+      routePolicies:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RouteForm'
+        type: array
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition:
+    properties:
+      key:
+        type: string
+      opType:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.OpType'
+      type:
+        type: string
+      values:
+        items:
+          type: string
+        type: array
+    type: object
+  github_com_jd-opensource_joylive-control-plane_internal_model.TagDestination:
+    properties:
+      conditions:
+        items:
+          $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition'
+        type: array
+      name:
+        type: string
+      relationType:
+        $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RelationType'
+      weight:
+        type: integer
+    type: object
+host: localhost:8000
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a joylive control plane service.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Joylive Control Plane API
+  version: 1.0.0
+paths:
+  /namespaces:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              type: string
+            type: array
+      security:
+      - Bearer: []
+      summary: 获取所有微服务空间Code
+      tags:
+      - 微服务空间
+  /space/{space}/service/{service}/version/{version}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: space code
+        in: path
+        name: space
+        required: true
+        type: string
+      - description: service name
+        in: path
+        name: service
+        required: true
+        type: string
+      - description: version
+        in: path
+        name: version
+        required: true
+        type: string
+      - description: The name of the application initiating the subscription
+        in: query
+        name: application
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceResponse'
+      security:
+      - Bearer: []
+      summary: 获取所有策略
+      tags:
+      - 策略模块
+  /spaces:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              type: object
+            type: array
+      security:
+      - Bearer: []
+      summary: 获取所有微服务空间
+      tags:
+      - 微服务空间
+  /v1/agentUrl:
+    get:
+      consumes:
+      - application/json
+      description: 获取当前Agent的版本号
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: 成功返回版本号
+          schema:
+            type: string
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_api_v1.Response'
+        "404":
+          description: 未找到版本信息
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_api_v1.Response'
+      security:
+      - Bearer: []
+      summary: 获取Agent版本
+      tags:
+      - Agent管理
+  /v1/application/{application}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: application name
+        in: path
+        name: application
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application'
+      security:
+      - Bearer: []
+      summary: 获取应用信息
+      tags:
+      - 应用模块
+  /v1/ns/{namespaceId}/application/{application}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: namespace
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: application name
+        in: path
+        name: application
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application'
+      security:
+      - Bearer: []
+      summary: 获取应用信息
+      tags:
+      - 应用模块
+  /v1/ns/{namespaceId}/application/{application}/environments:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: namespace
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: application name
+        in: path
+        name: application
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: 获取应用环境变量
+      tags:
+      - 应用模块
+  /v1/ns/{namespaceId}/service/{service}/version/{version}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: space code
+        in: path
+        name: namespaceId
+        required: true
+        type: string
+      - description: service name
+        in: path
+        name: service
+        required: true
+        type: string
+      - description: version
+        in: path
+        name: version
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm'
+      security:
+      - Bearer: []
+      summary: 获取服务
+      tags:
+      - 服务模块
+  /v1/ns/{namespaceId}/services:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: space code
+        in: path
+        name: namespaceId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm'
+            type: array
+      security:
+      - Bearer: []
+      summary: 获取服务列表
+      tags:
+      - 服务模块
+securityDefinitions:
+  Bearer:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

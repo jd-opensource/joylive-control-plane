@@ -1,0 +1,1531 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This is a joylive control plane service.",
+        "title": "Joylive Control Plane API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "host": "localhost:8000",
+    "paths": {
+        "/namespaces": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "微服务空间"
+                ],
+                "summary": "获取所有微服务空间Code",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/space/{space}/service/{service}/version/{version}": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "策略模块"
+                ],
+                "summary": "获取所有策略",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "space code",
+                        "name": "space",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "service name",
+                        "name": "service",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "version",
+                        "name": "version",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The name of the application initiating the subscription",
+                        "name": "application",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/spaces": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "微服务空间"
+                ],
+                "summary": "获取所有微服务空间",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/agentUrl": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "description": "获取当前Agent的版本号",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/plain"
+                ],
+                "tags": [
+                    "Agent管理"
+                ],
+                "summary": "获取Agent版本",
+                "responses": {
+                    "200": {
+                        "description": "成功返回版本号",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "请求参数错误",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_api_v1.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "未找到版本信息",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_api_v1.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/application/{application}": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "应用模块"
+                ],
+                "summary": "获取应用信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "application name",
+                        "name": "application",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/ns/{namespaceId}/application/{application}": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "应用模块"
+                ],
+                "summary": "获取应用信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "namespace",
+                        "name": "namespace",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "application name",
+                        "name": "application",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/ns/{namespaceId}/application/{application}/environments": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "应用模块"
+                ],
+                "summary": "获取应用环境变量",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "namespace",
+                        "name": "namespace",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "application name",
+                        "name": "application",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/ns/{namespaceId}/service/{service}/version/{version}": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "服务模块"
+                ],
+                "summary": "获取服务",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "space code",
+                        "name": "namespaceId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "service name",
+                        "name": "service",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "version",
+                        "name": "version",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/ns/{namespaceId}/services": {
+            "get": {
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "服务模块"
+                ],
+                "summary": "获取服务列表",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "space code",
+                        "name": "namespaceId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "github_com_jd-opensource_joylive-control-plane_api_v1.Response": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "error": {}
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.Application": {
+            "type": "object",
+            "properties": {
+                "alias": {
+                    "description": "Display alias name",
+                    "type": "string"
+                },
+                "applicationServices": {
+                    "description": "ApplicationServices",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService"
+                    }
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "creator": {
+                    "description": "Creator",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Description",
+                    "type": "string"
+                },
+                "enhance": {
+                    "description": "Enhance",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "language": {
+                    "description": "Language",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Display name",
+                    "type": "string"
+                },
+                "source": {
+                    "description": "Source",
+                    "type": "string"
+                },
+                "tenant": {
+                    "description": "Tenant",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService": {
+            "type": "object",
+            "properties": {
+                "application": {
+                    "description": "Application",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Application"
+                        }
+                    ]
+                },
+                "applicationId": {
+                    "description": "ApplicationId",
+                    "type": "string"
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Description of application service",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "role": {
+                    "description": "App role such as provider or consumer",
+                    "type": "string"
+                },
+                "service": {
+                    "description": "Service",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Service"
+                        }
+                    ]
+                },
+                "serviceId": {
+                    "description": "ServiceId",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "Status of application service",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.AuthGroup": {
+            "type": "object",
+            "required": [
+                "application",
+                "type"
+            ],
+            "properties": {
+                "application": {
+                    "description": "SourceApplication",
+                    "type": "string",
+                    "maxLength": 20
+                },
+                "params": {
+                    "description": "params",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": {
+                    "description": "Type of Permission policy",
+                    "type": "string",
+                    "maxLength": 20
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.CircuitBreakForm": {
+            "type": "object",
+            "properties": {
+                "allowedCallsInHalfOpenState": {
+                    "description": "AllowedCallsInHalfOpenState",
+                    "type": "integer"
+                },
+                "codePolicy": {
+                    "description": "CodePolicy",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy"
+                        }
+                    ]
+                },
+                "degradeConfig": {
+                    "description": "DegradeConfig",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.DegradeConfig"
+                        }
+                    ]
+                },
+                "errorCodes": {
+                    "description": "ErrorCodes",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "errorMessages": {
+                    "description": "ErrorMessages",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "exceptions": {
+                    "description": "Exceptions",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "failureRateThreshold": {
+                    "description": "FailureRateThreshold",
+                    "type": "integer"
+                },
+                "forceOpen": {
+                    "description": "ForceOpen",
+                    "type": "integer"
+                },
+                "level": {
+                    "description": "Level",
+                    "type": "string"
+                },
+                "messagePolicy": {
+                    "description": "MessagePolicy",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy"
+                        }
+                    ]
+                },
+                "minCallsThreshold": {
+                    "description": "MinCallsThreshold",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "Display name of policy",
+                    "type": "string"
+                },
+                "outlierMaxPercent": {
+                    "description": "OutlierMaxPercent",
+                    "type": "integer"
+                },
+                "realizeType": {
+                    "description": "RealizeType",
+                    "type": "string"
+                },
+                "recoveryDuration": {
+                    "description": "RecoveryDuration 渐进恢复时长",
+                    "type": "integer"
+                },
+                "recoveryEnabled": {
+                    "description": "RecoveryEnabled 渐进恢复开关 0关，1开",
+                    "type": "integer"
+                },
+                "recoveryPhase": {
+                    "description": "RecoveryPhase 渐进恢复步数",
+                    "type": "integer"
+                },
+                "slidingWindowSize": {
+                    "description": "SlidingWindowSize",
+                    "type": "integer"
+                },
+                "slidingWindowType": {
+                    "description": "SlidingWindowType",
+                    "type": "string"
+                },
+                "slowCallDurationThreshold": {
+                    "description": "SlowCallDurationThreshold",
+                    "type": "integer"
+                },
+                "slowCallRateThreshold": {
+                    "description": "SlowCallRateThreshold",
+                    "type": "integer"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                },
+                "waitDurationInOpenState": {
+                    "description": "WaitDurationInOpenState",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.DegradeConfig": {
+            "type": "object",
+            "properties": {
+                "attributes": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "responseBody": {
+                    "type": "string"
+                },
+                "responseCode": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy": {
+            "type": "object",
+            "properties": {
+                "expression": {
+                    "type": "string"
+                },
+                "parser": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.Extra": {
+            "type": "object",
+            "properties": {
+                "authorized": {
+                    "description": "授权开启状态 0-未开启授权 1-开启授权",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.FaultForm": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "description": "Conditions",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition"
+                    }
+                },
+                "delayTimeMs": {
+                    "description": "DelayTimeMs",
+                    "type": "integer"
+                },
+                "errorCode": {
+                    "description": "ErrorCode",
+                    "type": "integer"
+                },
+                "errorMsg": {
+                    "description": "ErrorMsg",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Display name of limit rule",
+                    "type": "string"
+                },
+                "percent": {
+                    "description": "Percent",
+                    "type": "integer"
+                },
+                "relationType": {
+                    "description": "RelationType",
+                    "type": "string"
+                },
+                "scope": {
+                    "description": "Scope of fault injection policy, inbound or outbound",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Type of fault injection policy",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.InvocationForm": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "retryPolicy": {
+                    "description": "RetryPolicy",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RetryPolicy"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type of policy",
+                    "type": "string",
+                    "maxLength": 20
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm": {
+            "type": "object",
+            "properties": {
+                "actionParameters": {
+                    "description": "ActionParameters",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "conditions": {
+                    "description": "Conditions",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition"
+                    }
+                },
+                "cpuUsage": {
+                    "description": "CpuUsage",
+                    "type": "integer"
+                },
+                "loadUsage": {
+                    "description": "LoadUsage",
+                    "type": "integer"
+                },
+                "maxConcurrency": {
+                    "description": "MaxConcurrency",
+                    "type": "integer"
+                },
+                "maxWaitMs": {
+                    "description": "MaxWaitMs",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "Display name of limit rule",
+                    "type": "string"
+                },
+                "realizeType": {
+                    "description": "RealizeType",
+                    "type": "string"
+                },
+                "relationType": {
+                    "description": "RelationType",
+                    "type": "string"
+                },
+                "slidingWindows": {
+                    "description": "SlidingWindows",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SlidingWindow"
+                    }
+                },
+                "type": {
+                    "description": "Type of limit policy",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.LoadBalance": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Display name of lb",
+                    "type": "string"
+                },
+                "policyType": {
+                    "description": "PolicyType",
+                    "type": "string"
+                },
+                "stickyType": {
+                    "description": "StickyType",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.OpType": {
+            "type": "string",
+            "enum": [
+                "EQUAL",
+                "NOT_EQUAL",
+                "IN",
+                "NOT_IN",
+                "REGULAR",
+                "PREFIX"
+            ],
+            "x-enum-varnames": [
+                "OpType_EQUAL",
+                "OpType_NOT_EQUAL",
+                "OpType_IN",
+                "OpType_NOT_IN",
+                "OpType_REGULAR",
+                "OpType_PREFIX"
+            ]
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.PermissionForm": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "description": "Conditions",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition"
+                    }
+                },
+                "name": {
+                    "description": "Display name of policy",
+                    "type": "string"
+                },
+                "relationType": {
+                    "description": "RelationType",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Type of Permission policy",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.RelationType": {
+            "type": "string",
+            "enum": [
+                "AND",
+                "OR"
+            ],
+            "x-enum-varnames": [
+                "RelationType_AND",
+                "RelationType_OR"
+            ]
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.RetryPolicy": {
+            "type": "object",
+            "properties": {
+                "codePolicy": {
+                    "description": "Code policy",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy"
+                        }
+                    ]
+                },
+                "errorCodes": {
+                    "description": "Error codes",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "errorMessages": {
+                    "description": "Error messages",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "exceptions": {
+                    "description": "Exceptions",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "interval": {
+                    "description": "Retry interval",
+                    "type": "integer"
+                },
+                "messagePolicy": {
+                    "description": "Message policy",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ErrorParserPolicy"
+                        }
+                    ]
+                },
+                "methodPrefixes": {
+                    "description": "Method prefixes to retry",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "methods": {
+                    "description": "Methods to retry",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "retry": {
+                    "description": "Retry count",
+                    "type": "integer"
+                },
+                "timeout": {
+                    "description": "Total timeout",
+                    "type": "integer"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.RouteDetailForm": {
+            "type": "object",
+            "required": [
+                "relationType",
+                "routeId"
+            ],
+            "properties": {
+                "conditions": {
+                    "description": "Conditions",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition"
+                    }
+                },
+                "destinations": {
+                    "description": "Destinations",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagDestination"
+                    }
+                },
+                "order": {
+                    "description": "Order",
+                    "type": "integer"
+                },
+                "relationType": {
+                    "description": "RelationType",
+                    "type": "string",
+                    "maxLength": 20
+                },
+                "routeId": {
+                    "description": "RouteId",
+                    "type": "string",
+                    "maxLength": 20
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.RouteForm": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Display name of route",
+                    "type": "string"
+                },
+                "spaceCode": {
+                    "description": "SpaceCode",
+                    "type": "string"
+                },
+                "tagRules": {
+                    "description": "RouteDetail",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RouteDetailForm"
+                    }
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.Service": {
+            "type": "object",
+            "properties": {
+                "applicationServices": {
+                    "description": "ApplicationServices",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService"
+                    }
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Details about service",
+                    "type": "string"
+                },
+                "extra": {
+                    "description": "Other extended information, json format",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Display name of service",
+                    "type": "string"
+                },
+                "registrationType": {
+                    "description": "Registration granularity, such as HTTP, RPC_APP, RPC_INTERFACE, etc.",
+                    "type": "string"
+                },
+                "serviceAliases": {
+                    "description": "ServiceAliases",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias"
+                    }
+                },
+                "serviceGroups": {
+                    "description": "ServiceGroups",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup"
+                    }
+                },
+                "source": {
+                    "description": "Source of service from",
+                    "type": "string"
+                },
+                "spaceCode": {
+                    "description": "SpaceCode",
+                    "type": "string"
+                },
+                "tenant": {
+                    "description": "Tenant",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias": {
+            "type": "object",
+            "properties": {
+                "alias": {
+                    "description": "Code of service group",
+                    "type": "string"
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "deleted": {
+                    "description": "Deleted flag",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Details about service",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "serviceId": {
+                    "description": "Reference to service",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ServiceForm": {
+            "type": "object",
+            "required": [
+                "application",
+                "name",
+                "spaceCode"
+            ],
+            "properties": {
+                "application": {
+                    "description": "Display name of application",
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "applicationServices": {
+                    "description": "ApplicationServices",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ApplicationService"
+                    }
+                },
+                "clusters": {
+                    "description": "集群与命名空间的映射关系",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "creator": {
+                    "description": "Creator",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Details about service",
+                    "type": "string"
+                },
+                "enhance": {
+                    "description": "Enhance mode, Agent, Sidecar, etc.",
+                    "type": "string"
+                },
+                "extra": {
+                    "description": "其他信息 json",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.Extra"
+                        }
+                    ]
+                },
+                "groups": {
+                    "description": "注册中心分组列表",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "language": {
+                    "description": "language of service",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Display name of service",
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "registrationType": {
+                    "description": "RegistrationType",
+                    "type": "string"
+                },
+                "replica": {
+                    "description": "Replica",
+                    "type": "integer"
+                },
+                "serviceAliases": {
+                    "description": "ServiceAliases",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceAlias"
+                    }
+                },
+                "serviceGroup": {
+                    "description": "ServiceGroup",
+                    "type": "string"
+                },
+                "serviceGroups": {
+                    "description": "ServiceGroups",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup"
+                    }
+                },
+                "sidecarVersion": {
+                    "description": "sidecar服务的边车版本",
+                    "type": "string"
+                },
+                "source": {
+                    "description": "Source of service from",
+                    "type": "string"
+                },
+                "spaceCode": {
+                    "description": "SpaceCode",
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "tenant": {
+                    "description": "Tenant",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Version",
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ServiceGroup": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "description": "Code of service group",
+                    "type": "string"
+                },
+                "createdAt": {
+                    "description": "Create timestamp",
+                    "type": "string"
+                },
+                "deleted": {
+                    "description": "Deleted flag",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Details about service",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID",
+                    "type": "string"
+                },
+                "isolationCode": {
+                    "description": "Isolation code of service group",
+                    "type": "string"
+                },
+                "labels": {
+                    "description": "Details about service",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Display name of service",
+                    "type": "string"
+                },
+                "serviceId": {
+                    "description": "Reference to service",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "description": "Update timestamp",
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.ServiceResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcData"
+                },
+                "error": {}
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SlidingWindow": {
+            "type": "object",
+            "properties": {
+                "threshold": {
+                    "type": "integer"
+                },
+                "timeWindowInMs": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SvcData": {
+            "type": "object",
+            "properties": {
+                "aliases": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "authPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.AuthGroup"
+                    }
+                },
+                "authorized": {
+                    "type": "boolean"
+                },
+                "groups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcGroup"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "serviceType": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SvcGroup": {
+            "type": "object",
+            "properties": {
+                "defaultGroup": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "paths": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPath"
+                    }
+                },
+                "servicePolicy": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy"
+                },
+                "serviceType": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SvcMethod": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "servicePolicy": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SvcPath": {
+            "type": "object",
+            "properties": {
+                "matchType": {
+                    "type": "string"
+                },
+                "methods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcMethod"
+                    }
+                },
+                "path": {
+                    "type": "string"
+                },
+                "servicePolicy": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy"
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.SvcPolicy": {
+            "type": "object",
+            "properties": {
+                "authPolicy": {
+                    "type": "string"
+                },
+                "circuitBreakPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.CircuitBreakForm"
+                    }
+                },
+                "clusterPolicy": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.InvocationForm"
+                },
+                "concurrencyLimitPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm"
+                    }
+                },
+                "faultInjectionPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.FaultForm"
+                    }
+                },
+                "lanePolicies": {
+                    "type": "string"
+                },
+                "loadBalancePolicy": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LoadBalance"
+                },
+                "loadLimitPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm"
+                    }
+                },
+                "permissionPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.PermissionForm"
+                    }
+                },
+                "rateLimitPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.LimitForm"
+                    }
+                },
+                "routePolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RouteForm"
+                    }
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "opType": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.OpType"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "github_com_jd-opensource_joylive-control-plane_internal_model.TagDestination": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.TagCondition"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "relationType": {
+                    "$ref": "#/definitions/github_com_jd-opensource_joylive-control-plane_internal_model.RelationType"
+                },
+                "weight": {
+                    "type": "integer"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

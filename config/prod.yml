@@ -1,0 +1,60 @@
+env: prod
+sync:
+  type: mysql
+cache:
+  size: 500
+  timeout: 10000
+http:
+  host: 0.0.0.0
+  port: 8000
+grpc:
+  host: 0.0.0.0
+  port: 20325
+security:
+  api_sign:
+    app_key: 123456
+    app_security: 123456
+  jwt:
+    key: QQYnRFerJTSEcrfB89fw8prOaObmrch8
+data:
+  db:
+    debug: false
+    user:
+      driver: mysql
+      dsn: root:root@tcp(localhost:3306)/joylive?charset=utf8mb4&parseTime=True&loc=Local
+  #    user:
+  #      driver: mysql
+  #      dsn: root:123456@tcp(127.0.0.1:3380)/user?charset=utf8mb4&parseTime=True&loc=Local
+  #    user:
+  #      driver: postgres
+  #      dsn: host=localhost user=gorm password=gorm dbname=gorm port=9920 sslmode=disable TimeZone=Asia/Shanghai
+  redis:
+    addr: 127.0.0.1:6350
+    password: ""
+    db: 0
+    read_timeout: 0.2s
+    write_timeout: 0.2s
+
+log:
+  log_level: info
+  encoding: json           # json or console
+  log_file_name: "/export/Logs/server.log"
+  max_backups: 30
+  max_age: 7
+  max_size: 1024
+  compress: true
+
+policy:
+  url: "http://localhost:8000/v1"
+  limit:
+    redis:
+      type: SINGLE
+      address: localhost:6379
+      user: admin
+      password: joylive
+      database: 0
+
+agent:
+  defaultUrl: https://joylive-agent.oss.com/live-1.9.0-SNAPSHOT.tar.gz
+  autoPushRegistryInfo: false
+  autoPushConfigCenterInfo: false

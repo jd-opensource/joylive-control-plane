@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/jd-opensource/joylive-control-plane">
-    <img alt="JoyLive Logo" width="188" src="https://img.shields.io/badge/JoyLive-Control--Plane-blue">
+    <img alt="JoyLive Logo" width="188" src="./docs/images/logo.png">
   </a>
   <br>
   <br>
